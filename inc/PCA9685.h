@@ -5,7 +5,7 @@
 #include "I2C.h"
 
 // Slave Address
-#define PCA9685_SADDR              0x40
+#define PCA9685_SADDR 0x40
 
 // Registers
 #define PCA9685_MODE1      0x00

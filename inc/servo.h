@@ -14,11 +14,12 @@
 #define PULSE_MIN 500
 #define PULSE_MAX 2500
 
+// Linear Map Helper Function
 static inline long map(long x, long in_min, long in_max, long out_min, long out_max) {
     return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
 }
 
-// Initializes PWM with a frequency of 50 Hz
+// Initializes PCA9685 Driver
 static inline void ServoInit(void) {
     PCA9685_Init();
 }

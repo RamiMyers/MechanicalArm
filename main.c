@@ -4,7 +4,7 @@
 
 #define ADC_DEADBAND 10
 
-int main(void) {
+void main(void) {
     UART_Init();
     ServoInit();
     ADC_Init();
@@ -20,5 +20,4 @@ int main(void) {
             last_pot = pot;
         }
     }
-    return 0;
 }
