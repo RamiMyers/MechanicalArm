@@ -1,7 +1,6 @@
 #ifndef UART_H
-#define UART_h
+#define UART_H
 
-#include <stdint.h>
 #include "stm32f446xx.h"
 
 #define CLOCK_FREQUENCY 16000000UL

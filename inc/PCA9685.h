@@ -1,7 +1,6 @@
 #ifndef PCA9685_H
 #define PCA9685_H
 
-#include "stm32f4xx.h"
 #include "I2C.h"
 
 // Slave Address

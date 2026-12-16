@@ -3,6 +3,11 @@
 #include "ADC.h"
 
 #define ADC_DEADBAND 10
+#define POT_MIN 0
+#define POT_MAX 4095
+
+// TODO: Read multiple potentiometers
+// TODO: Control 3 servos from different pots
 
 void main(void) {
     UART_Init();
@@ -14,8 +19,7 @@ void main(void) {
 
     while (1) {
         pot = ADC_Read();
-        printf("Pot: %d\r\n", pot);
-        if (abs(pot - last_pot) > ADC_DEADBAND) {
+        if (abs((int)pot - (int)last_pot) > ADC_DEADBAND) {
             ServoSetAngle(map(pot, POT_MIN, POT_MAX, ANGLE_MIN, ANGLE_MAX));
             last_pot = pot;
         }

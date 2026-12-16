@@ -7,8 +7,6 @@
 // 0.5 ms = 0 degrees = 2.5% duty cycle
 // 2.5 ms = 180 degrees = 12.5% duty cycle
 
-#define POT_MIN 0
-#define POT_MAX 4095
 #define ANGLE_MIN 0
 #define ANGLE_MAX 180
 #define PULSE_MIN 500
