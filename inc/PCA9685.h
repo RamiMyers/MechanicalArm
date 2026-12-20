@@ -37,14 +37,14 @@ static inline void PCA9685_Init() {
 }
 
 // Converts from us to pulse counts
-static inline void PCA9685_SetPulse(int pulse_us) {
+static inline void PCA9685_SetPulse(unsigned channel, unsigned pulse_us) {
     char data[2];
     int pulse = (pulse_us * 4096 + 10000) / 20000;
 
     // Pack the 12-bit pulse into the HIGH & LOW OFF registers
     data[0] = pulse & 0xFF;
     data[1] = (pulse >> 8) & 0x0F;
-    I2C1_Burst_Write(PCA9685_SADDR, PCA9685_LED0_OFF_L, 2, data);
+    I2C1_Burst_Write(PCA9685_SADDR, 8 + (channel * 4), 2, data);
 }
 
 #endif

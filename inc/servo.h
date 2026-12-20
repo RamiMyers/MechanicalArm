@@ -23,8 +23,8 @@ static inline void ServoInit(void) {
 }
 
 // Maps an angle between 0 - 180 degrees to a duty cycle of 500 us - 2500 us
-static inline void ServoSetAngle(unsigned angle) {
-    PCA9685_SetPulse(map(angle, ANGLE_MIN, ANGLE_MAX, PULSE_MIN, PULSE_MAX));
+static inline void ServoSetAngle(unsigned channel, unsigned angle) {
+    PCA9685_SetPulse(channel, map(angle, ANGLE_MIN, ANGLE_MAX, PULSE_MIN, PULSE_MAX));
 }
 
 #endif
